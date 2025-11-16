@@ -1,21 +1,28 @@
 import React, { createContext, ReactNode, useReducer } from 'react'
+import { Tablero } from '../src/tablero/Tablero';
 
 type State = {
-    anchoTablero: number
+    tablero: Tablero
 };
 
-export enum Actions { "setAncho" }
+export enum Actions { "initTablero", "disparar" }
 
 export type Action = { type: Actions; payload: String }
 
 const initialState: State = {
-    anchoTablero: 5
+    tablero: new Tablero()
 };
 
 function reducer(state: State, action: Action): State {
     switch (action.type) {
-        case Actions.setAncho:
-            return { ...state, anchoTablero: parseInt(action.payload.toString()) ?? 1 };
+        case Actions.initTablero: {
+            const config = action.payload.split(",");
+            state.tablero.init({ size: parseInt(config[0]) ?? 5, trail: parseInt(config[1]) ?? 5, revealedShots: parseInt(config[2]) ?? 5 });
+            return {...state};
+        }
+        case Actions.disparar:
+            state.tablero.disparar(action.payload);
+            return {...state};
         default:
             return state;
     }
