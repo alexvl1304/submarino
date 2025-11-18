@@ -26,7 +26,8 @@ export default function PlayScreen() {
                 numColumns={state.tablero.size}
                 key={state.tablero.size}
                 renderItem={({ item }) => (
-                    <TouchableOpacity style={[styles.button, { backgroundColor: (state.tablero.coordsEnDisparos(item)) ? "#378de2ff" : "#888888ff" }]}
+                    <TouchableOpacity style={[styles.button,
+                    { backgroundColor: (state.tablero.coordsEnDisparos(item)) ? "#378de2ff" : "#888888ff" }]}
                         onPress={() => {
                             if (!state.tablero.tableroFinalizado) {
                                 dispatch({
@@ -36,7 +37,7 @@ export default function PlayScreen() {
                             }
                         }}
                     >
-                        <Text style={[styles.text, {fontSize: 30 - state.tablero.size}]}>
+                        <Text style={[styles.text, { fontSize: 30 - state.tablero.size }]}>
                             {(state.tablero.tableroFinalizado && state.tablero.coordsDeSubamrino(item)) ? "🚢" :
                                 (!state.tablero.coordsEnDisparos(item)) ? "👆" :
                                     (!state.tablero.coordsEnRastro(item)) ? "" :
@@ -53,7 +54,12 @@ export default function PlayScreen() {
                 })}>
                 <Text style={{ fontSize: 18 }}>Reiniciar Juego</Text>
             </TouchableOpacity>
-            <Text style={styles.centerText}>{`Total de disparos: ${state.tablero.totalDeDisparos}`}</Text>
+            <Text style={[styles.centerText, {
+                color: (state.tablero.tableroFinalizado) ?
+                    "green" : "black"
+            }]}>{(state.tablero.tableroFinalizado) ?
+                `Has ganado con un total de ${state.tablero.totalDeDisparos} disparos` :
+                `Total de disparos: ${state.tablero.totalDeDisparos}`}</Text>
         </View>
     );
 }
