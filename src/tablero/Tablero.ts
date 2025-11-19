@@ -6,7 +6,7 @@ export class Tablero {
   private submarino: Submarino;
   private rastro: Coords[];
   private disparos: Coords[];
-  private totalDisparos;
+  private totalDisparos: number;
   private config: ConfigTablero;
   private finalizado: boolean;
 
